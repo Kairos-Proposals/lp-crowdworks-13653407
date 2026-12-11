@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | Claude Codeエージェント開発 — ファウラー様</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1A2B;
+    --navy-deep:#0A1320;
+    --charcoal:#16202E;
+    --green:#3DDC97;
+    --amber:#FFB454;
+    --rope:#C9C2B4;
+    --cream:#F4F1EA;
+    --text-dark:#1C2530;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    color:var(--text-dark);
+    background:var(--cream);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.eng{
+    font-family:'Space Grotesk','Noto Sans JP',sans-serif;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  section{position:relative;padding:100px 24px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  .label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--green);
+    margin-bottom:20px;
+  }
+  .label::before{
+    content:'';
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 8px var(--green);
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:50;
+    padding:18px 28px;
+    display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(180deg, rgba(10,19,32,0.9), rgba(10,19,32,0));
+    pointer-events:none;
+  }
+  header .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.08em;
+    color:#fff;
+  }
+  header .logo span{color:var(--green);}
+  header .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--rope);
+    letter-spacing:0.1em;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 78% 18%, rgba(61,220,151,0.18), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(255,180,84,0.10), transparent 40%),
+      linear-gradient(160deg, var(--navy-deep), var(--navy) 60%, #101c2d);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    padding:140px 24px 100px;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(61,220,151,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,220,151,0.06) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.1));
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:1080px;margin:0 auto;
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(32px,5vw,56px);
+    font-weight:700;
+    line-height:1.35;
+    letter-spacing:0.01em;
+    margin-bottom:28px;
+  }
+  .hero h1 .accent{color:var(--green);}
+  .hero p.lead{
+    font-size:16px;
+    color:var(--rope);
+    max-width:520px;
+    margin-bottom:36px;
+  }
+  .hero .from{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:#8FA3B8;
+    border-left:2px solid var(--green);
+    padding-left:14px;
+  }
+
+  /* harness graphic */
+  .harness{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:380px;
+    margin:0 auto;
+  }
+  .harness .core{
+    position:absolute;top:50%;left:50%;
+    width:110px;height:110px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #4ff0ae, #159e67 70%);
+    box-shadow:0 0 50px rgba(61,220,151,0.5), inset 0 0 20px rgba(0,0,0,0.3);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:#06281a;font-weight:700;text-align:center;
+    z-index:3;
+  }
+  .harness .ring{
+    position:absolute;top:50%;left:50%;
+    border:1px dashed rgba(201,194,180,0.35);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .harness .ring.r1{width:220px;height:220px;}
+  .harness .ring.r2{width:320px;height:320px;border-color:rgba(255,180,84,0.2);}
+  .node{
+    position:absolute;
+    width:70px;height:70px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(201,194,180,0.3);
+    backdrop-filter:blur(2px);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    color:var(--cream);
+    line-height:1.4;
+    z-index:2;
+  }
+  .node.n1{top:-6%;left:50%;transform:translateX(-50%);border-color:var(--green);}
+  .node.n2{top:50%;right:-8%;transform:translateY(-50%);border-color:var(--amber);}
+  .node.n3{bottom:-6%;left:50%;transform:translateX(-50%);border-color:var(--rope);}
+  .node.n4{top:50%;left:-8%;transform:translateY(-50%);border-color:#fff;}
+
+  /* ===== SECTION GENERIC ===== */
+  .sec-title{
+    font-size:clamp(24px,3.4vw,38px);
+    font-weight:700;
+    line-height:1.5;
+    margin-bottom:22px;
+  }
+  .sec-sub{
+    color:#5A6878;
+    font-size:15px;
+    max-width:640px;
+    margin-bottom:50px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--charcoal);
+    color:var(--cream);
+  }
+  .understand .label{color:var(--amber);}
+  .understand .sec-title{color:#fff;}
+  .understand .sec-sub{color:var(--rope);}
+  .quote-block{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:40px;
+  }
+  .quote-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:4px;
+    padding:28px;
+    position:relative;
+  }
+  .quote-card::before{
+    content:'"';
+    position:absolute;top:10px;left:18px;
+    font-family:'Space Grotesk',serif;
+    font-size:50px;
+    color:rgba(61,220,151,0.25);
+    line-height:1;
+  }
+  .quote-card p{
+    position:relative;z-index:1;
+    font-size:14.5px;
+    color:var(--rope);
+    padding-top:20px;
+  }
+  .quote-card .who{
+    margin-top:16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--green);
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value{
+    background:var(--cream);
+  }
+  .value .label{color:var(--green-dark,#1f8f66);}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid rgba(15,26,43,0.08);
+    border-radius:6px;
+    padding:32px 28px;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(15,26,43,0.12);
+  }
+  .card .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--green);
+    letter-spacing:0.1em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .card h3{
+    font-size:19px;
+    margin-bottom:12px;
+    color:var(--navy);
+  }
+  .card p{
+    font-size:14px;
+    color:#4B5663;
+  }
+  .card.full{grid-column:1/-1;}
+  .card::after{
+    content:'';
+    position:absolute;
+    bottom:-20px;right:-20px;
+    width:90px;height:90px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(61,220,151,0.08), transparent 70%);
+  }
+
+  /* ===== PROCESS ===== */
+  .process{
+    background:var(--navy-deep);
+    color:#fff;
+  }
+  .process .label{color:var(--green);}
+  .process .sec-title{color:#fff;}
+  .process .sec-sub{color:var(--rope);}
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:60px;
+  }
+  .tl-step{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-top:3px solid var(--green);
+    padding:24px 20px;
+    border-radius:4px;
+  }
+  .tl-step .tl-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--green);
+    margin-bottom:10px;
+    display:block;
+  }
+  .tl-step h4{
+    font-size:16px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .tl-step p{
+    font-size:13px;
+    color:var(--rope);
+  }
+  .phase2-note{
+    border-left:2px solid var(--amber);
+    padding:20px 24px;
+    background:rgba(255,180,84,0.05);
+    font-size:14px;
+    color:var(--rope);
+  }
+  .phase2-note strong{color:var(--amber);}
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:linear-gradient(135deg, var(--navy) 0%, #122034 100%);
+    color:#fff;
+    text-align:center;
+    padding:120px 24px;
+  }
+  .closing .sec-title{color:#fff;}
+  .closing p.lead2{
+    color:var(--rope);
+    max-width:560px;
+    margin:0 auto 40px;
+    font-size:15px;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--green);
+    color:#06281a;
+    font-weight:700;
+    padding:16px 36px;
+    border-radius:3px;
+    font-size:15px;
+    letter-spacing:0.02em;
+    box-shadow:0 10px 30px rgba(61,220,151,0.3);
+    transition:transform 0.2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .sub-contact{
+    margin-top:28px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:#718293;
+  }
+  footer{
+    background:var(--navy-deep);
+    color:#5A6878;
+    text-align:center;
+    padding:28px;
+    font-size:12px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.05em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .harness{margin-top:30px;}
+    .quote-block{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    section{padding:70px 18px;}
+    .timeline{grid-template-columns:1fr;}
+    header{padding:14px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KAIR<span>O</span>S</div>
+  <div class="tag">PROPOSAL / FOR ファウラー様</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="label mono">KAIROS PROPOSAL — AI AGENT HARNESS DESIGN</div>
+      <h1>全力で走らせる。<br>だが、<span class="accent">手綱</span>は離さない。</h1>
+      <p class="lead">
+        Claude Codeを核としたAIエージェント開発において、私たちが設計するのは
+        「速さ」だけではありません。契約・置き場所・設定・人——4層の制御を組み込んだ
+        “自律しても暴走しない” システムです。
+      </p>
+      <div class="from">
+        Kairos（Web制作・システム開発チーム）より、<br>
+        貴社募集「Claude Code活用 AIエージェント開発エンジニア」へのご提案
+      </div>
+    </div>
+    <div class="harness">
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="core">HARNESS<br>CORE</div>
+      <div class="node n1">契約で<br>守る</div>
+      <div class="node n2">設定で<br>止める</div>
+      <div class="node n3">人が<br>確かめる</div>
+      <div class="node n4">置き場所を<br>守る</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNDERSTANDING ===== -->
+<section class="understand">
+  <div class="wrap">
+    <div class="label">UNDERSTANDING</div>
+    <h2 class="sec-title">貴社が求めているのは、「自動化」ではなく<br>「制御可能な自律」だと理解しています。</h2>
+    <p class="sec-sub">
+      noteの自動化はあくまで入口。その先にある経営ダッシュボードや社内AI基盤までを見据え、
+      精度と安全性を両立させる設計思想——それが今回の募集の本質だと受け止めています。
+    </p>
+    <div class="quote-block">
+      <div class="quote-card">
+        <p>
+          「単なるチャットボットや一般的なWeb画面ではない」というお言葉に、
+          情報量（ナレッジ）とハーネス（制御機構）を同時に設計する必要性を感じました。
+          一次情報を読み込ませるだけでなく、それを“誰が・どこまで・どう使っていいか”
+          まで含めて設計することが、長期的に業務へ組み込める自動化の条件だと考えます。
+        </p>
+        <div class="who">ON NOTE AUTOMATION & KNOWLEDGE DESIGN</div>
+      </div>
+      <div class="quote-card">
+        <p>
+          契約・置き場所・設定・人の4観点は、技術選定の前に決めるべき「設計の憲法」です。
+          私たちはこれをフェーズ1のnote自動化の段階から組み込み、
+          フェーズ2の経営ダッシュボードや業務全体への展開時にそのまま拡張できる
+          アーキテクチャとして構築します。
+        </p>
+        <div class="who">ON HARNESS-FIRST ARCHITECTURE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VALUE ===== -->
+<section class="value">
+  <div class="wrap">
+    <div class="label">WHAT WE PROVIDE</div>
+    <h2 class="sec-title">Kairosが提供できる価値</h2>
+    <p class="sec-sub">
+      実装スピードだけでなく、「なぜその設計にするのか」を言語化しながら伴走します。
+    </p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01 / HARNESS</span>
+        <h3>4層のハーネス設計</h3>
+        <p>オプトアウト等の契約観点、データ置き場所の分離、ガードレール実装、
+        Human-in-the-loopの承認フロー設計まで一気通貫で構築します。</p>
+      </div>
+      <div class="card">
+        <span class="num">02 / WORKFLOW</span>
+        <h3>noteワークフロー自動化</h3>
+        <p>リサーチ→構成案→生成→校正→投稿/下書き保存までを
+        Claude Code・MCP・API連携で一本化し、トーン＆マナーも学習させます。</p>
+      </div>
+      <div class="card">
+        <span class="num">03 / KNOWLEDGE</span>
+        <h3>一次情報のナレッジ基盤化</h3>
+        <p>過去の知見・一次情報をベクトルDB等に整理し、「AIらしい文章」で終わらせない
+        アウトプット品質を担保する情報設計を行います。</p>
+      </div>
+      <div class="card">
+        <span class="num">04 / EXPANSION</span>
+        <h3>経営ダッシュボードへの拡張</h3>
+        <p>フェーズ1の設計を土台に、各種SaaS・データを連携した
+        意思決定支援ダッシュボードや業務自動化へスムーズに発展させます。</p>
+      </div>
+      <div class="card full">
+        <span class="num">05 / PARTNERSHIP</span>
+        <h3>伴走型の継続改善サイクル</h3>
+        <p>導入して終わりではなく、出力結果の評価をもとにプロンプト・ナレッジ・権限設計を
+        継続的に見直す「学び続けるAI運用」を、月額準委任または案件単位で支援します。
+        最適なAI・SaaS選定から現場教育までワンストップでご提案可能です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process">
+  <div class="wrap">
+    <div class="label">HOW WE WORK</div>
+    <h2 class="sec-title">進め方（フェーズ1：note自動化システム）</h2>
+    <p class="sec-sub">
+      まずは小さく確実に。noteの自動化で設計思想を実証してから、業務全体へ広げます。
+    </p>
+    <div class="timeline">
+      <div class="tl-step">
+        <span class="tl-num mono">STEP 01</span>
+        <h4>要件・ハーネス定義</h4>
+        <p>対象業務の洗い出し、契約/置き場所/設定/人の観点でリスクと制御範囲を定義します。</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-num mono">STEP 02</span>
+        <h4>構成設計・技術選定</h4>
+        <p>Claude Code / MCP / note API / 各種SaaS連携を含む構成図を作成し、合意形成します。</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-num mono">STEP 03</span>
+        <h4>実装・ガードレール実装</h4>
+        <p>生成ワークフローとあわせて、承認フロー・権限制御・ログ監視を同時に実装します。</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-num mono">STEP 04</span>
+        <h4>検証・運用移管</h4>
+        <p>試験投稿・下書き運用を経て品質を確認し、日常運用に乗せるところまで伴走します。</p>
+      </div>
+    </div>
+    <div class="phase2-note">
+      <strong>フェーズ2以降：</strong>
+      運用状況・相性を見ながら、市場リサーチや議事録構造化、
+      経営ダッシュボード構築などへ段階的に拡張。固定報酬または月額準委任（目安 月10〜30万円）にて
+      継続的な開発パートナーとして伴走します。
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="label" style="justify-content:center;">NEXT ACTION</div>
+    <h2 class="sec-title">まずは30分、設計の方向性をすり合わせませんか。</h2>
+    <p class="lead2">
+      自己紹介・開発実績・技術スタックのご提案など、応募要項に沿った内容を
+      詳細資料としてすぐにお送りできます。まずは壁打ちの場からでも構いません。
+    </p>
+    <a href="mailto:propose@kairos-studio.jp" class="cta-btn">
+      Kairosに相談する →
+    </a>
+    <div class="sub-contact">propose@kairos-studio.jp ／ ご返信は原則1営業日以内</div>
+  </div>
+</section>
+
+<footer>
+  KAIROS — Web制作・システム開発チーム ／ 本ページはファウラー様募集案件への提案資料として作成しています
+</footer>
+
+</body>
+</html>
